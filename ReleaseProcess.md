@@ -3,9 +3,8 @@
 Follow these steps to release a new version of XM4WAS.
 
   1. Ensure that the sources are up-to-date:
-    ```
-git pull
-```
+
+    `git pull`
   1. Set project version to release version with the Tycho Versions plugin:
 
     `mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=0.1.0`
@@ -13,6 +12,7 @@ git pull
 
     `mvn clean install`
   1. If the build succeeds, commit the changed files:
+
     `svn commit -m "prepare for release"`
   1. Create a release tag:
     
