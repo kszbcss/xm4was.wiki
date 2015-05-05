@@ -8,11 +8,9 @@
 
 The XM4WAS Maven (Tycho) build is set up to pull WebSphere dependencies from a P2 repository. Since no public repository exists, it is necessary to create one locally and populate it with the bundles from the WebSphere versions that are supported by XM4WAS, i.e. 6.1, 7.0 and 8.5. An additional problem is that different WAS versions can contain OSGi bundles with the same symbolic name and version, but that are not identical. To fix this problem, it is necessary to modify the bundle versions to include the WAS version.
 
-XM4WAS provides a tool to perform these actions in a single run. The source code can be found at the following location:
+XM4WAS provides a tool to perform these actions in a single run. The source code can be found in the buildtools subdirectory of the project.
 
-https://xm4was.googlecode.com/svn/buildutils/plugin-importer
-
-After checking out the source code from the Subversion repository, build the tool using the following command:
+Build the tool using the following command in the buildtools subdirectory:
 
 `mvn clean package`
 
