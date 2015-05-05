@@ -1,12 +1,12 @@
 # Prerequisites #
 
-  * Local installations of WebSphere 6.1, 7.0 and 8.5 (8.5.0.x or 8.5.5.x). You can use [WebSphere for Developers](http://www.myeclipseide.com/module-htmlpages-display-pid-448.html) versions. Note that you need to update them to recent fixpack levels: using the original releases (especially 6.1.0.0 and 7.0.0.0) will result in build failures.
+  * Local installations of WebSphere 7.0 and 8.5 (8.5.0.x or 8.5.5.x). You can use [WebSphere for Developers](http://www.myeclipseide.com/module-htmlpages-display-pid-448.html) versions. Note that you need to update them to recent fixpack levels: using the original releases (especially 7.0.0.0) will result in build failures.
   * Subversion.
   * Maven 3.x (tested up to 3.2.1)
 
 # Create a P2 repository from the WebSphere runtime bundles #
 
-The XM4WAS Maven (Tycho) build is set up to pull WebSphere dependencies from a P2 repository. Since no public repository exists, it is necessary to create one locally and populate it with the bundles from the WebSphere versions that are supported by XM4WAS, i.e. 6.1, 7.0 and 8.5. An additional problem is that different WAS versions can contain OSGi bundles with the same symbolic name and version, but that are not identical. To fix this problem, it is necessary to modify the bundle versions to include the WAS version.
+The XM4WAS Maven (Tycho) build is set up to pull WebSphere dependencies from a P2 repository. Since no public repository exists, it is necessary to create one locally and populate it with the bundles from the WebSphere versions that are supported by XM4WAS, i.e. 7.0 and 8.5. An additional problem is that different WAS versions can contain OSGi bundles with the same symbolic name and version, but that are not identical. To fix this problem, it is necessary to modify the bundle versions to include the WAS version.
 
 XM4WAS provides a tool to perform these actions in a single run. The source code can be found in the buildtools subdirectory of the project.
 
@@ -16,7 +16,7 @@ Build the tool using the following command in the buildtools subdirectory:
 
 This produces an executable JAR file. The tool expects as arguments the installation directories of the 3 WebSphere versions followed by the URL of the P2 repository to create. The command should look as follows:
 
-`java -jar target/plugin-importer-1-SNAPSHOT.jar /opt/IBM/WebSphere/AppServer-6.1/ /opt/IBM/WebSphere/AppServer-7.0/ /opt/IBM/WebSphere/AppServer-8.5/ file:///path/to/was_repo`
+`java -jar target/plugin-importer-1-SNAPSHOT.jar /opt/IBM/WebSphere/AppServer-7.0/ /opt/IBM/WebSphere/AppServer-8.5/ file:///path/to/was_repo`
 
 The tool will also download a couple of JARs from an Eclipse P2 repository. If you are behind an HTTP proxy, you may therefore need to set the `http.proxyHost` and `http.proxyPort` system properties accordingly.
 
