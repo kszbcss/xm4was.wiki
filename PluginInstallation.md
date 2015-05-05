@@ -55,14 +55,14 @@ During startup, most of the plugins will emit at least one log message at INFO l
 [18/06/12 23:19:45:265 CEST] 00000000 ClassLoaderMo I   XMCLM0001I: Class loader monitor started
 [18/06/12 23:19:45:578 CEST] 00000000 ProcStatsComp I   XMPMI0101I: The /proc filesystem doesn't exist on this platform
 ...
-[18/06/12 23:20:37:468 CEST] 00000013 ClassLoaderMo I   XMCLM0003I: Class loader stats: created=19; stopped=1; destroyed=0```
+[18/06/12 23:20:37:468 CEST] 00000013 ClassLoaderMo I   XMCLM0003I: Class loader stats: created=19; stopped=1; destroyed=0
+```
 
 ## Determining why the plugins are not loaded ##
 
 To determine why an XM4WAS plugin can't be loaded, start the `osgiConsole` tool shipped with WebSphere and use the `ss` (short status) command to list the available plugins. Note that WebSphere doesn't need to be running to use that tool. If the plugins are loaded correctly, then they should all appear in the list produced by `ss` with status `RESOLVED`, as shown in the following example:
 
-```xml
-
+```
 osgi> ss
 id      State       Bundle
 ...
@@ -71,18 +71,18 @@ id      State       Bundle
 8       RESOLVED    com.googlecode.xm4was.jmx_0.3.0
 9       RESOLVED    com.googlecode.xm4was.logging_0.3.0
 10      RESOLVED    com.googlecode.xm4was.pmi_0.3.0
-...```
+...
+```
 
 If there is a problem, then the state will be `INSTALLED` instead:
 
-```xml
-
-6       INSTALLED   com.googlecode.xm4was.clmon_0.3.0```
+```
+6       INSTALLED   com.googlecode.xm4was.clmon_0.3.0
+```
 
 To determine why the bundle for a given plugin can't be resolved, attempt to start it using the `start` command with the bundle ID as parameter:
 
-```xml
-
+```
 osgi> start 6
 org.osgi.framework.BundleException: The bundle could not be resolved. Reason: Missing Constraint: Import-Package: com.googlecode.xm4was.commons; version="0.0.0"
 at org.eclipse.osgi.framework.internal.core.BundleHost.startWorker(BundleHost.java:294)
@@ -96,6 +96,7 @@ at org.eclipse.osgi.framework.internal.core.FrameworkCommandInterpreter.execute(
 at org.eclipse.osgi.framework.internal.core.FrameworkConsole.docommand(FrameworkConsole.java:293)
 at org.eclipse.osgi.framework.internal.core.FrameworkConsole.console(FrameworkConsole.java:278)
 at org.eclipse.osgi.framework.internal.core.FrameworkConsole.run(FrameworkConsole.java:213)
-at java.lang.Thread.run(Thread.java:736)```
+at java.lang.Thread.run(Thread.java:736)
+```
 
 In the example shown here, the `com.googlecode.xm4was.clmon` plugin can't be loaded because the `com.googlecode.xm4was.commons` plugin is not installed.
