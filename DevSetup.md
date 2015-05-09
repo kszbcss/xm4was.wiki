@@ -46,8 +46,6 @@ The project must be built using the JDK that comes with WAS 7.0 or 8.5. Set the 
 
 # Eclipse setup #
 
-**Note:** Eclipse reports incorrectly "Package xxx does not exist in the plugin" errors for the ibm-jre-extensions module because of [bug\_259959](https://bugs.eclipse.org/bugs/show_bug.cgi?id=259959)
-
 ## Create a new workspace ##
 
 Configuring Eclipse to work with the XM4WAS sources requires some changes to the workspace settings. It is therefore recommended to create a new workspace.
@@ -74,6 +72,15 @@ Configuring Eclipse to work with the XM4WAS sources requires some changes to the
   1. In the _Content_ tab, deselect any previously installed version of the XM4WAS plugins (if applicable).
   1. Click _Finish_.
   1. Select the _WAS_ definition to make it the active target platform for the workspace.
+
+## Importing xm4was into the Eclipse workspace
+
+You can import the xm4was modules using the Eclipse m2e maven plugin and the m2e tycho extension.
+You can install the tycho extension in the m2e extension catalog: Window->Preferences->Maven->Discovery->Open Catelog.
+
+**Note:** 
+* Eclipse reports incorrectly "Package xxx does not exist in the plugin" errors for the ibm-jre-extensions module because of [bug\_259959](https://bugs.eclipse.org/bugs/show_bug.cgi?id=259959)
+* After import, some modules' Eclipse classpath needs to be modified to make some classes specific to the IBM JDK accessible: in the Java Build Path settings of the module, go to Libraries->unfold JRE System Library and add an access rule to make the classes accessible (e.g. com/ibm/rmi/util/**)
 
 ## Deploying the plugins directly to WebSphere ##
 
