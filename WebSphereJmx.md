@@ -21,3 +21,11 @@ The fact that they are registered in the platform MBean server and not WebSphere
 It is possible to interact with MBeans registered in an application server by connecting to the corresponding node agent or deployment manager. This means that by connecting to the deployment manager, it is possible to see all MBeans on all WebSphere instances (application servers, node agents and the deployment manager itself) in the cell. This of course only works for MBeans registered in WebSphere's MBean server.
 
 In addition, for this to work, the object name of these MBeans must include the process, node and cell as key properties, so that the deployment manager and node agents can route requests to the appropriate WebSphere instance. MBeans that satisfy this requirement are called _routable_. All MBeans registered by WebSphere itself are always routable. In addition, by default, WebSphere automatically adds the necessary key properties to the object names of custom MBeans (registered using WebSphere specific APIs or standard JMX APIs).
+
+# Common issues with WebSphere's MBeanServer #
+
+There are some common issues with using WebSphere's MBeanServer.
+
+* MBeanServer lookup: The right MBeanServer has to be retrieved; not the Platform MBeanServer. See [WebSphere doc](http://www-01.ibm.com/support/knowledgecenter/SSAW57_8.5.5/com.ibm.websphere.nd.multiplatform.doc/ae/tjmx_extend.html?lang=en)
+* ObjectName mismatch: the ObjectName on which an MBean is published is different than the one passed to MBeanServer.registerMBean(), as WebSphere's MBeanServer adds properties to the object names to make it routable. The ObjectInstance returned by MBeanServer.registerMBean() is the actual completed ObjectName. Unregistration won't work without the complete ObjectName.
+  * When using the spring framewor, unregistration of an MBean registered with the same MBeanExporter works fine, but using the REPLACE_EXISTING functionality doesn't work.
