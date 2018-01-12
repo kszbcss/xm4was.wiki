@@ -2,6 +2,8 @@
 
 Follow these steps to release a new version of XM4WAS.
 
+  0. Ensure line endings in `xm4was-distribution\src\main\scripts\install.sh` are LF and not CRLF!
+
   1. Ensure that the sources are up-to-date:
 
     git pull
