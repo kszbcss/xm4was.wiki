@@ -5,28 +5,38 @@ Follow these steps to release a new version of XM4WAS.
   1. Ensure that the sources are up-to-date:
 
     `git pull`
-  1. Set project version to release version with the Tycho Versions plugin:
 
-    `mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=0.1.0`
-  1. Build the project:
+  2. Set project version to release version with the Tycho Versions plugin:
+
+    `mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=0.4.0.beta14`
+
+  3. Build the project:
 
     `mvn clean install`
-  1. If the build succeeds, commit the changed files:
 
-    `svn commit -m "prepare for release"`
-  1. Create a release tag:
+  4. If the build succeeds, commit the changed files:
+
+    ```
+    git commit -am "prepare for release"
+    git push
+    ```
+
+  5. Create a release tag:
     
     ```
-    svn update
-    svn copy . https://xm4was.googlecode.com/svn/tags/0.1.0 -m "created tag for 0.1.0"
+    git tag -a 0.4.0.beta14 -m "0.4.0.beta14"
+    git push --tags
     ```
-  1. Upload the distribution to [Bintray](https://bintray.com/pvdbosch/generic/xm4was)
-  1. Increment to next development version
 
-    `mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=0.2.0-SNAPSHOT`
-  1. Commit the changes:
+  8. Upload the distribution to [Bintray](https://bintray.com/pvdbosch/generic/xm4was)
+
+  9. Increment to next development version
+
+    `mvn org.eclipse.tycho:tycho-versions-plugin:set-version -DnewVersion=0.4.0-SNAPSHOT`
+
+  10. Commit the changes:
 
     ```
-    git commit -m "increment to next development version"
+    git commit -am "increment to next development version"
     git push
     ```
